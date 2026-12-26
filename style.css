@@ -1,0 +1,305 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  background: #f5eee2;
+  color: #55483c;
+  text-align: center;
+  margin: 0;
+  padding: 10px;
+}
+
+.game {
+  width: 100%;
+  max-width: 900px;
+  min-height: calc(100vh - 20px);
+  margin: auto;
+  padding: 15px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px #0002;
+}
+
+h1 {
+  color: #94714f;
+  font-size: 26px;
+  margin: 5px 0;
+}
+
+.game > p {
+  margin: 5px 0 12px;
+  font-size: 14px;
+}
+
+h2 {
+  font-size: 18px;
+  margin: 5px 0 10px;
+}
+
+/* メイン画面 */
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 12px;
+  align-items: stretch;
+}
+
+/* しおのお部屋 */
+.room {
+  background: #f8efd9;
+  padding: 10px;
+  border-radius: 18px;
+  margin: 0;
+  min-width: 0;
+}
+
+.hamster {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+  background: #f3e3c4;
+  border-radius: 15px;
+}
+
+#shio {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  width: 180px;
+  max-width: 90%;
+  transform: translateX(-50%);
+}
+
+#shio img {
+  width: 100%;
+  height: 235px;
+  object-fit: contain;
+  display: block;
+}
+
+/* ステータス */
+.status {
+  background: #fff9f0;
+  padding: 12px;
+  border-radius: 18px;
+  text-align: left;
+}
+
+.status p {
+  margin: 8px 0 4px;
+  font-size: 14px;
+}
+
+.bar {
+  width: 100%;
+  height: 13px;
+  background: #e5e0d9;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.3s;
+}
+
+.hunger {
+  background: #e7b45c;
+  width: 75%;
+}
+
+.mood {
+  background: #e88c9d;
+  width: 80%;
+}
+
+.energy {
+  background: #7dbb8a;
+  width: 90%;
+}
+
+/* ボタン共通 */
+button {
+  border: none;
+  border-radius: 12px;
+  background: #b78b61;
+  color: white;
+  font-size: 14px;
+  padding: 12px 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #96704d;
+}
+
+/* 移動ボタン */
+.move-buttons {
+  display: flex;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.move-buttons button {
+  flex: 1;
+  padding: 10px 3px;
+  font-size: 12px;
+}
+
+/* お世話ボタン */
+.actions {
+  margin: 12px 0 5px;
+}
+
+.care-buttons {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  background: #fff4df;
+  border-radius: 15px;
+}
+
+.care-buttons button {
+  flex: 1;
+  min-height: 48px;
+  background: #ffcf83;
+  color: #573b22;
+  font-size: 14px;
+}
+
+.care-buttons button:hover {
+  background: #ffb957;
+}
+
+/* メッセージ */
+#message {
+  font-size: 13px;
+  margin: 8px 0 0;
+}
+
+/* リセット */
+.reset {
+  background: #888;
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* 歩く動き */
+.walking {
+  animation: walk 0.3s infinite alternate;
+}
+
+@keyframes walk {
+  from {
+    margin-top: 0;
+  }
+  to {
+    margin-top: 7px;
+  }
+}
+
+/* スマホ・狭い画面 */
+@media (max-width: 600px) {
+  .game {
+    padding: 10px;
+  }
+
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hamster {
+    height: 220px;
+  }
+
+  #shio {
+    width: 220px;
+  }
+
+  #shio img {
+    height: 200px;
+  }
+
+  .care-buttons {
+    gap: 5px;
+    padding: 7px;
+  }
+
+  .care-buttons button {
+    font-size: 12px;
+    padding: 8px 3px;
+  }
+}
+/* なでられて喜ぶ動き */
+#shio.happy {
+  animation: happy-bounce 0.5s ease-in-out 3;
+}
+
+@keyframes happy-bounce {
+  0%, 100% {
+    top: 10px;
+  }
+
+  50% {
+    top: -10px;
+  }
+}
+/* ごはんを食べる動き */
+#shio.eating {
+  animation: eating 0.25s ease-in-out infinite alternate;
+}
+
+@keyframes eating {
+  from {
+    transform: translateX(-50%) scale(1);
+  }
+
+  to {
+    transform: translateX(-50%) scale(0.97, 1.03);
+  }
+}
+#shio.sleeping {
+  filter: brightness(0.8);
+  transform: translateX(-50%) scale(0.95);
+  transition: 0.5s;
+}
+#shio.sleeping {
+  filter: brightness(0.75);
+  transform: translateX(-50%) scale(0.9);
+  transition: 0.5s;
+}
+/* 眠っているときの ZZZ 演出 */
+.sleep-effect {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 30px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#shio.sleeping .sleep-effect {
+  opacity: 1;
+  animation: sleep-float 1.5s ease-in-out infinite;
+}
+
+@keyframes sleep-float {
+  0% {
+    transform: translateY(10px) scale(0.8);
+    opacity: 0.3;
+  }
+
+  50% {
+    transform: translateY(-10px) scale(1.1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-25px) scale(0.8);
+    opacity: 0;
+  }
+}

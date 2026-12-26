@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>しおのおうち</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="game">
+    <h1>🐹 しおのおうち</h1>
+    <p>キャンベルハムスターの育成ゲーム</p>
+
+
+    <div class="main-layout">
+
+     <section class="room">
+  <h2>しお</h2>
+
+  <div class="hamster">
+    <div id="shio">
+      <img src="shio.png" alt="しお">
+      <span class="sleep-effect">💤</span>
+    </div>
+  </div>
+
+  <div class="move-buttons">
+    <button onclick="moveLeft()">⬅ 左へ</button>
+    <button onclick="stopMove()">⏸ 停止</button>
+    <button onclick="moveRight()">右へ ➡</button>
+  </div>
+
+  <p id="message">こんにちは！ぼくは「しお」だよ！</p>
+</section>
+
+    <section class="status">
+      <h2>しおの様子</h2>
+
+      <p>🍚 おなか</p>
+      <div class="bar">
+        <div id="hunger-bar" class="fill hunger"></div>
+      </div>
+      <p id="hunger-text">75%</p>
+
+      <p>😊 ごきげん</p>
+      <div class="bar">
+        <div id="mood-bar" class="fill mood"></div>
+      </div>
+      <p id="mood-text">80%</p>
+
+      <p>⚡ 元気</p>
+      <div class="bar">
+        <div id="energy-bar" class="fill energy"></div>
+      </div>
+      <p id="energy-text">90%</p>
+    </section>
+
+    </div>
+
+    <section class="actions">
+      <h2>お世話をしよう！</h2>
+     <div class="care-buttons">
+  <button onclick="feed()">🥕 ごはんをあげる</button>
+  <button onclick="pet()">❤️ なでる</button>
+  <button onclick="play()">🎾 一緒に遊ぶ</button>
+  <button onclick="sleepShio()">💤 寝かせる</button>
+</div>
+    </section>
+
+    <button class="reset" onclick="resetGame()">
+      最初からやり直す
+    </button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
