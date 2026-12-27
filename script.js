@@ -22,6 +22,9 @@ function showMessage(message) {
 let eatTimer = null;
 
 function feed() {
+  coins += 5;
+document.getElementById("coins").textContent = coins;
+saveShopData();
   if (isSleeping) {
   showMessage('しおは眠っているよ💤');
   return;
@@ -285,4 +288,120 @@ function sleepShio() {
     saveGame();
 
   }, 10000);
+}
+// 回し車で遊ぶ
+let wheelTimer = null;
+
+function runWheel() {
+  const wheel = document.getElementById("wheel");
+
+  if (!wheel) return;
+
+  wheel.classList.add("running");
+  document.getElementById("shio").classList.add("running");
+  document.getElementById("wheel-message").textContent = "たのしい！🐹";
+
+  // 元気を回復
+  energy = Math.min(100, energy + 5);
+  hunger = Math.max(0, hunger - 3);
+  updateStatus();
+
+  clearTimeout(wheelTimer);
+
+  wheelTimer = setTimeout(() => {
+    wheel.classList.remove("running");
+    document.getElementById("shio").classList.remove("running");
+    document.getElementById("wheel-message").textContent = "";
+    wheelTimer = null;
+  }, 5000);
+}
+// おやつショップ
+// ショップのデータを読み込む
+const savedCoins = localStorage.getItem("coins");
+
+let coins = savedCoins === null ? 100 : Number(savedCoins);
+let seedCount = Number(localStorage.getItem("seedCount")) || 0;
+let broccoliCount = Number(localStorage.getItem("broccoliCount")) || 0;
+
+function buySnack(type) {
+  if (type === "seed") {
+    if (coins < 10) {
+      alert("コインが足りないよ！");
+      return;
+    }
+
+    coins -= 10;
+seedCount++;
+alert("ひまわりの種を買ったよ！🌻");
+document.getElementById("seed-count").textContent = seedCount;
+  }
+
+  if (type === "broccoli") {
+    if (coins < 20) {
+      alert("コインが足りないよ！");
+      return;
+    }
+
+    coins -= 20;
+broccoliCount++;
+alert("ブロッコリーを買ったよ！🥦");
+document.getElementById("broccoli-count").textContent = broccoliCount;
+  }
+
+  document.getElementById("coins").textContent = coins;
+  saveShopData();
+}
+// しおにおやつをあげる
+function giveSnack(type) {
+
+  if (type === "seed") {
+    if (seedCount <= 0) {
+      alert("ひまわりの種を持っていないよ！");
+      return;
+    }
+
+    seedCount--;
+    hunger = Math.min(100, hunger + 10);
+
+    alert("しおがひまわりの種を食べたよ！🌻");
+  }
+
+  if (type === "broccoli") {
+    if (broccoliCount <= 0) {
+      alert("ブロッコリーを持っていないよ！");
+      return;
+    }
+
+    broccoliCount--;
+    hunger = Math.min(100, hunger + 15);
+
+    alert("しおがブロッコリーを食べたよ！🥦");
+  }
+
+  document.getElementById("seed-count").textContent = seedCount;
+  document.getElementById("broccoli-count").textContent = broccoliCount;
+
+  updateStatus();
+  saveShopData();
+}
+// ショップのデータを保存
+function saveShopData() {
+  localStorage.setItem("coins", coins);
+  localStorage.setItem("seedCount", seedCount);
+  localStorage.setItem("broccoliCount", broccoliCount);
+}
+// 保存したショップデータを画面に表示
+document.getElementById("coins").textContent = coins;
+document.getElementById("seed-count").textContent = seedCount;
+document.getElementById("broccoli-count").textContent = broccoliCount;
+
+// コインを獲得する
+function earnCoins() {
+  coins += 5;
+
+  document.getElementById("coins").textContent = coins;
+
+  saveShopData();
+
+  alert("5コイン獲得したよ！🪙");
 }

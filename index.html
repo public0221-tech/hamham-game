@@ -18,9 +18,14 @@
 
      <section class="room">
   <h2>しお</h2>
+  <div id="wheel">
+  <div class="wheel-inner">🎡</div>
+</div>
 
   <div class="hamster">
     <div id="shio">
+      <p id="wheel-message"></p>
+
       <img src="shio.png" alt="しお">
       <span class="sleep-effect">💤</span>
     </div>
@@ -66,8 +71,40 @@
   <button onclick="pet()">❤️ なでる</button>
   <button onclick="play()">🎾 一緒に遊ぶ</button>
   <button onclick="sleepShio()">💤 寝かせる</button>
+  <button onclick="runWheel()">🎡 回し車で遊ぶ</button>
+  <button onclick="earnCoins()">🪙 コインをもらう</button>
 </div>
     </section>
+    <!-- おやつショップ -->
+<div class="shop">
+  <h2>🍪 しおのおやつショップ</h2>
+
+  <p>🪙 コイン：<span id="coins">100</span>枚</p>
+  <div class="inventory">
+  <h3>🎒 もちもの</h3>
+  <p>🌻 ひまわりの種：<span id="seed-count">0</span>個</p>
+  <p>🥦 ブロッコリー：<span id="broccoli-count">0</span>個</p>
+  <div class="snack-buttons">
+  <button onclick="giveSnack('seed')">
+    🌻 種をあげる
+  </button>
+
+  <button onclick="giveSnack('broccoli')">
+    🥦 野菜をあげる
+  </button>
+</div>
+</div>
+
+  <div class="shop-item">
+    <span>🌻 ひまわりの種</span>
+    <button onclick="buySnack('seed')">10コインで買う</button>
+  </div>
+
+  <div class="shop-item">
+    <span>🥦 ブロッコリー</span>
+    <button onclick="buySnack('broccoli')">20コインで買う</button>
+  </div>
+</div>
 
     <button class="reset" onclick="resetGame()">
       最初からやり直す
